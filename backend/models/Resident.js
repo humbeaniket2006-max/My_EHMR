@@ -73,9 +73,8 @@ const residentSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 }, { timestamps: { createdAt: true, updatedAt: false } });
 
-residentSchema.pre('save', function updateTimestamp(next) {
+residentSchema.pre('save', function updateTimestamp() {
   this.updatedAt = new Date();
-  next();
 });
 
 module.exports = mongoose.model('Resident', residentSchema);
